@@ -1,0 +1,18 @@
+services:
+  central-controle:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ufla/central-controle:latest
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+      CONTROL_COOLDOWN_SECONDS: "8.0"
+      ENABLE_NOTIFIER: "1"
+      NOTIFIER_URL: http://host.docker.internal:9000
+      NOTIFIER_TIMEOUT_SECONDS: "8.0"
+    ports:
+      - "8000:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
